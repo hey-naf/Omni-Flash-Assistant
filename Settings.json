@@ -1,0 +1,424 @@
+{
+  "lastUpdated": 1789542768669,
+  "version": "4.6.5",
+  "local": {
+    "redirectRules": [
+      {
+        "destUrl": "https://flow.google.com/",
+        "enabled": true,
+        "id": "75705ccc-3c02-46c0-a808-5bd2b121f727",
+        "sourceUrl": "https://labs.google/"
+      },
+      {
+        "destUrl": "https://flow.google.com/",
+        "enabled": true,
+        "id": "4b61ef22-c3a1-4328-9d7a-7bfef7108912",
+        "sourceUrl": "https://labs.google/fx/api/auth/error"
+      },
+      {
+        "destUrl": "https://fb.com/messages",
+        "enabled": true,
+        "id": "ed99abc8-b3d6-4d48-a827-7bcc204e9fd9",
+        "sourceUrl": "https://www.messenger.com/"
+      },
+      {
+        "destUrl": "https://fb.com/messages",
+        "enabled": true,
+        "id": "ff82728d-3b33-4ec6-9b23-dabc09e05454",
+        "sourceUrl": "https://www.messenger.com/"
+      },
+      {
+        "destUrl": "https://flow.google.com/",
+        "enabled": true,
+        "id": "c7b67e05-5213-4b14-bed2-5f346f24e925",
+        "sourceUrl": "https://labs.google/fx/api/auth/signin?error=OAuthCallback"
+      },
+      {
+        "destUrl": "https://flow.google.com/",
+        "enabled": true,
+        "id": "3a7b8c9d-e0f1-4234-a567-890abcdef012",
+        "sourceUrl": "https://labs.google/fx/tools/flow"
+      }
+    ],
+    "redirectEnabled": true,
+    "autoClickRules": [
+      {
+        "enabled": true,
+        "id": "a1b2c3d4-e5f6-7890-abcd-ef1234567890",
+        "label": "Agree",
+        "selector": "button.glue-cookie-notification-bar__accept",
+        "urlPattern": "https://flow.google.com/*",
+        "delayEnabled": false,
+        "delay": 1
+      },
+      {
+        "enabled": true,
+        "id": "d4e5f6a7-8b9c-4d5e-9f0a-1b2c3d4e5f6a",
+        "label": "OK, got it",
+        "selector": "button.glue-cookie-notification-bar__accept",
+        "urlPattern": "https://flow.google.com/*",
+        "delayEnabled": false,
+        "delay": 1
+      },
+      {
+        "enabled": true,
+        "id": "c700be9f-725e-42ec-b065-80e0e8a1b2bb",
+        "label": "Create with Google Flow",
+        "selector": "button.sc-fe61cac2-1",
+        "urlPattern": "https://flow.google.com/*",
+        "delayEnabled": false,
+        "delay": 1
+      },
+      {
+        "enabled": true,
+        "id": "36bf5e40-30dc-4af2-8295-f7f02b5bbc9d",
+        "label": "New project",
+        "selector": "button.new-project-button",
+        "urlPattern": "https://flow.google.com/*",
+        "delayEnabled": true,
+        "delay": 1
+      },
+      {
+        "enabled": true,
+        "id": "e4f3a2b1-5678-4901-abcd-9876543210fe",
+        "label": "Back to projects",
+        "selector": ".not-found-back-to-projects-button",
+        "urlPattern": "https://flow.google.com/404*",
+        "delayEnabled": false,
+        "delay": 1
+      },
+      {
+        "enabled": true,
+        "id": "b7c2a1d0-9988-4433-a123-112233445566",
+        "label": "Sign in with Google",
+        "selector": "button.button",
+        "urlPattern": "https://accounts.google.com/*",
+        "delayEnabled": false,
+        "delay": 1
+      },
+      {
+        "enabled": true,
+        "id": "d63a8eb7-9a55-46ac-9797-04aea498e030",
+        "label": "See Conversation",
+        "selector": "[aria-label=\"See Conversation\"]",
+        "urlPattern": "https://www.facebook.com/messages/*",
+        "delayEnabled": false,
+        "delay": 1
+      },
+      {
+        "enabled": true,
+        "id": "f0638dc4-6f40-4768-ac2e-f51efbe01d38",
+        "label": "Stay in Group",
+        "selector": "[aria-label=\"Stay in Group\"]",
+        "urlPattern": "https://www.facebook.com/messages/*",
+        "delayEnabled": false,
+        "delay": 1
+      }
+    ],
+    "autoClickEnabled": true,
+    "autoRefreshCrash": true,
+    "extRules": [
+      {
+        "action": "disable",
+        "extensionIds": [
+          "jplgfhpmjnbigmhklmmbgecoobifkmpa",
+          "ffbkglfijbcbgblgflchnbphjdllaogb"
+        ],
+        "id": "90feb382-3b36-4f9d-a673-f6c26a1a3b13",
+        "url": "https://accounts.google.com/",
+        "urls": [
+          {
+            "enabled": true,
+            "url": "https://accounts.google.com/"
+          },
+          {
+            "enabled": true,
+            "url": "https://studio.youtube.com/"
+          },
+          {
+            "enabled": true,
+            "url": "https://app.notion.com/"
+          },
+          {
+            "enabled": false,
+            "url": "https://claude.ai/"
+          },
+          {
+            "enabled": true,
+            "url": "https://chat.qwen.ai/"
+          },
+          {
+            "enabled": true,
+            "url": "https://gemini.google.com/"
+          },
+          {
+            "enabled": true,
+            "url": "https://elevenlabs.io/app"
+          },
+          {
+            "enabled": true,
+            "url": "https://chat.deepseek.com/"
+          },
+          {
+            "enabled": true,
+            "url": "https://chat.z.ai/"
+          },
+          {
+            "enabled": true,
+            "url": "https://ridomovies.su/"
+          }
+        ]
+      }
+    ],
+    "extEnabled": true
+  },
+  "sync": {
+    "autoFetchUniversal": true,
+    "qwenCounterEnabled": false,
+    "draftSaverEnabled": true,
+    "qwenThemeEnabled": true,
+    "scrollBottomEnabled": true,
+    "claudeEnterDisable": true,
+    "qwenCustomColors": [
+      {
+        "from": "#0a28f0",
+        "to": "#5048c6"
+      },
+      {
+        "from": "#0025e6",
+        "to": "#3e37ad"
+      }
+    ],
+    "scrollZoomEnabled": true,
+    "ytShortcutsEnabled": true,
+    "seekVolumeSites": [
+      {
+        "enabled": true,
+        "id": "site_yt",
+        "url": "youtube.com"
+      },
+      {
+        "enabled": true,
+        "id": "site_rido",
+        "url": "https://ridomovies.su/"
+      }
+    ],
+    "fishAudioEnabled": true,
+    "hotkeyDuplicateEnabled": true,
+    "copyCount": "7",
+    "copyDirection": "bottom",
+    "copySkip": false,
+    "copyTrim": false,
+    "copyGaps": true,
+    "copyIncludeUser": false,
+    "copyAutoDownload": false
+  },
+  "redirectRules": [
+    {
+      "destUrl": "https://flow.google.com/",
+      "enabled": true,
+      "id": "75705ccc-3c02-46c0-a808-5bd2b121f727",
+      "sourceUrl": "https://labs.google/"
+    },
+    {
+      "destUrl": "https://flow.google.com/",
+      "enabled": true,
+      "id": "4b61ef22-c3a1-4328-9d7a-7bfef7108912",
+      "sourceUrl": "https://labs.google/fx/api/auth/error"
+    },
+    {
+      "destUrl": "https://fb.com/messages",
+      "enabled": true,
+      "id": "ed99abc8-b3d6-4d48-a827-7bcc204e9fd9",
+      "sourceUrl": "https://www.messenger.com/"
+    },
+    {
+      "destUrl": "https://fb.com/messages",
+      "enabled": true,
+      "id": "ff82728d-3b33-4ec6-9b23-dabc09e05454",
+      "sourceUrl": "https://www.messenger.com/"
+    },
+    {
+      "destUrl": "https://flow.google.com/",
+      "enabled": true,
+      "id": "c7b67e05-5213-4b14-bed2-5f346f24e925",
+      "sourceUrl": "https://labs.google/fx/api/auth/signin?error=OAuthCallback"
+    },
+    {
+      "destUrl": "https://flow.google.com/",
+      "enabled": true,
+      "id": "3a7b8c9d-e0f1-4234-a567-890abcdef012",
+      "sourceUrl": "https://labs.google/fx/tools/flow"
+    }
+  ],
+  "redirectEnabled": true,
+  "autoClickRules": [
+    {
+      "enabled": true,
+      "id": "a1b2c3d4-e5f6-7890-abcd-ef1234567890",
+      "label": "Agree",
+      "selector": "button.glue-cookie-notification-bar__accept",
+      "urlPattern": "https://flow.google.com/*",
+      "delayEnabled": false,
+      "delay": 1
+    },
+    {
+      "enabled": true,
+      "id": "d4e5f6a7-8b9c-4d5e-9f0a-1b2c3d4e5f6a",
+      "label": "OK, got it",
+      "selector": "button.glue-cookie-notification-bar__accept",
+      "urlPattern": "https://flow.google.com/*",
+      "delayEnabled": false,
+      "delay": 1
+    },
+    {
+      "enabled": true,
+      "id": "c700be9f-725e-42ec-b065-80e0e8a1b2bb",
+      "label": "Create with Google Flow",
+      "selector": "button.sc-fe61cac2-1",
+      "urlPattern": "https://flow.google.com/*",
+      "delayEnabled": false,
+      "delay": 1
+    },
+    {
+      "enabled": true,
+      "id": "36bf5e40-30dc-4af2-8295-f7f02b5bbc9d",
+      "label": "New project",
+      "selector": "button.new-project-button",
+      "urlPattern": "https://flow.google.com/*",
+      "delayEnabled": true,
+      "delay": 1
+    },
+    {
+      "enabled": true,
+      "id": "e4f3a2b1-5678-4901-abcd-9876543210fe",
+      "label": "Back to projects",
+      "selector": ".not-found-back-to-projects-button",
+      "urlPattern": "https://flow.google.com/404*",
+      "delayEnabled": false,
+      "delay": 1
+    },
+    {
+      "enabled": true,
+      "id": "b7c2a1d0-9988-4433-a123-112233445566",
+      "label": "Sign in with Google",
+      "selector": "button.button",
+      "urlPattern": "https://accounts.google.com/*",
+      "delayEnabled": false,
+      "delay": 1
+    },
+    {
+      "enabled": true,
+      "id": "d63a8eb7-9a55-46ac-9797-04aea498e030",
+      "label": "See Conversation",
+      "selector": "[aria-label=\"See Conversation\"]",
+      "urlPattern": "https://www.facebook.com/messages/*",
+      "delayEnabled": false,
+      "delay": 1
+    },
+    {
+      "enabled": true,
+      "id": "f0638dc4-6f40-4768-ac2e-f51efbe01d38",
+      "label": "Stay in Group",
+      "selector": "[aria-label=\"Stay in Group\"]",
+      "urlPattern": "https://www.facebook.com/messages/*",
+      "delayEnabled": false,
+      "delay": 1
+    }
+  ],
+  "autoClickEnabled": true,
+  "autoRefreshCrash": true,
+  "extRules": [
+    {
+      "action": "disable",
+      "extensionIds": [
+        "jplgfhpmjnbigmhklmmbgecoobifkmpa",
+        "ffbkglfijbcbgblgflchnbphjdllaogb"
+      ],
+      "id": "90feb382-3b36-4f9d-a673-f6c26a1a3b13",
+      "url": "https://accounts.google.com/",
+      "urls": [
+        {
+          "enabled": true,
+          "url": "https://accounts.google.com/"
+        },
+        {
+          "enabled": true,
+          "url": "https://studio.youtube.com/"
+        },
+        {
+          "enabled": true,
+          "url": "https://app.notion.com/"
+        },
+        {
+          "enabled": false,
+          "url": "https://claude.ai/"
+        },
+        {
+          "enabled": true,
+          "url": "https://chat.qwen.ai/"
+        },
+        {
+          "enabled": true,
+          "url": "https://gemini.google.com/"
+        },
+        {
+          "enabled": true,
+          "url": "https://elevenlabs.io/app"
+        },
+        {
+          "enabled": true,
+          "url": "https://chat.deepseek.com/"
+        },
+        {
+          "enabled": true,
+          "url": "https://chat.z.ai/"
+        },
+        {
+          "enabled": true,
+          "url": "https://ridomovies.su/"
+        }
+      ]
+    }
+  ],
+  "extEnabled": true,
+  "autoFetchUniversal": true,
+  "qwenCounterEnabled": false,
+  "draftSaverEnabled": true,
+  "qwenThemeEnabled": true,
+  "scrollBottomEnabled": true,
+  "claudeEnterDisable": true,
+  "qwenCustomColors": [
+    {
+      "from": "#0a28f0",
+      "to": "#5048c6"
+    },
+    {
+      "from": "#0025e6",
+      "to": "#3e37ad"
+    }
+  ],
+  "scrollZoomEnabled": true,
+  "ytShortcutsEnabled": true,
+  "seekVolumeSites": [
+    {
+      "enabled": true,
+      "id": "site_yt",
+      "url": "youtube.com"
+    },
+    {
+      "enabled": true,
+      "id": "site_rido",
+      "url": "https://ridomovies.su/"
+    }
+  ],
+  "fishAudioEnabled": true,
+  "hotkeyDuplicateEnabled": true,
+  "copyCount": "7",
+  "copyDirection": "bottom",
+  "copySkip": false,
+  "copyTrim": false,
+  "copyGaps": true,
+  "copyIncludeUser": false,
+  "copyAutoDownload": false
+}

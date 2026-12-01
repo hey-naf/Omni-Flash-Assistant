@@ -1,0 +1,15 @@
+# Release archives
+*.zip
+
+# Agent / tooling state — never part of the extension or a GitHub repo
+.workbuddy-ai/
+.agents/
+.markdown-collab/
+.playwright-mcp/
+.claude/
+
+# Dev caches and OS files
+node_modules/
+__pycache__/
+.DS_Store
+Thumbs.db

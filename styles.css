@@ -1,0 +1,537 @@
+/* OmniAI Assistant - Injected Page Overlay Styles */
+
+.fc-qwen-counter-root {
+  position: fixed;
+  bottom: 12px;
+  right: 44px;
+  z-index: 999999;
+  background: rgba(22, 22, 26, 0.82);
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 10px;
+  padding: 8px 12px;
+  font-family: -apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', sans-serif;
+  font-size: 11px;
+  color: #f5f5f7;
+  min-width: 110px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  user-select: none;
+  pointer-events: none; /* Allows user to click items underneath the label if needed */
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+.fc-counter-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.fc-counter-count {
+  font-weight: 600;
+  color: #5856d6; /* Sleek brand purple */
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.fc-counter-limit {
+  color: #8e8e93;
+  font-size: 10px;
+}
+
+.fc-counter-track {
+  width: 100%;
+  height: 4px;
+  background: rgba(255, 255, 255, 0.12);
+  border-radius: 99px;
+  overflow: hidden;
+}
+
+.fc-counter-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #5856d6, #af52de);
+  border-radius: 99px;
+  transition: width 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.fc-counter-fill.warn {
+  background: linear-gradient(90deg, #ff9f0a, #ffb340);
+}
+
+.fc-counter-fill.crit {
+  background: linear-gradient(90deg, #ff453a, #ff6961);
+}
+
+/* Qwen Classic Theme Overrides (Active when .omniai-classic-theme-active class is added to body/html) */
+
+.omniai-classic-theme-active, 
+.omniai-classic-theme-active html, 
+.omniai-classic-theme-active body {
+  /* Common primary and brand colors */
+  --qwen-brand-color: #5048c6 !important;
+  --qwen-primary-color: #5048c6 !important;
+  --qwen-color-primary: #5048c6 !important;
+  --brand-color: #5048c6 !important;
+  --primary-color: #5048c6 !important;
+  --color-primary: #5048c6 !important;
+  --color-brand: #5048c6 !important;
+  --primary: #5048c6 !important;
+  --brand: #5048c6 !important;
+  --btn-brandprimary-fill: var(--qwen-brand-color) !important;
+  --btn-brandprimary-fill-hover: var(--qwen-brand-color) !important;
+  --btn-brandprimary-fill-clicked: var(--qwen-brand-color) !important;
+  --btn-brandprimary-border: var(--qwen-brand-color) !important;
+  --btn-brandprimary-border-hover: var(--qwen-brand-color) !important;
+  --btn-brandprimary-border-clicked: var(--qwen-brand-color) !important;
+  --border-brand: var(--qwen-brand-color) !important;
+  --border-brand-hover: var(--qwen-brand-color) !important;
+  --bg-brand: var(--qwen-brand-color) !important;
+  --bg-brand-hover: var(--qwen-brand-color) !important;
+  --text-brand: var(--qwen-brand-color) !important;
+  --text-brand-hover: var(--qwen-brand-color) !important;
+
+  /* Ant Design variables */
+  --ant-primary-color: #5048c6 !important;
+  --ant-primary-color-hover: #6a62db !important;
+  --ant-primary-color-active: #3e37ad !important;
+  --ant-primary-color-outline: rgba(80, 72, 198, 0.2) !important;
+  --ant-primary-1: #eef2ff !important;
+  --ant-primary-2: #e0e7ff !important;
+  --ant-primary-3: #c7d2fe !important;
+  --ant-primary-4: #a5b4fc !important;
+  --ant-primary-5: #818cf8 !important;
+  --ant-primary-6: #5048c6 !important;
+  --ant-primary-7: #4338ca !important;
+  --ant-primary-8: #3730a3 !important;
+  --ant-primary-9: #312e81 !important;
+  --ant-primary-10: #1e1b4b !important;
+
+  /* Tailwind and standard CSS vars */
+  --tw-ring-color: rgba(80, 72, 198, 0.5) !important;
+  --tw-ring-offset-shadow: 0 0 0 0px #fff !important;
+  --tw-ring-shadow: 0 0 0 3px rgba(80, 72, 198, 0.5) !important;
+}
+
+/* Inline overrides */
+.omniai-classic-theme-active div[style*="color:#0a28f0"], .omniai-classic-theme-active div[style*="color: #0a28f0"], .omniai-classic-theme-active div[style*="color: rgb(10, 40, 240)"], .omniai-classic-theme-active div[style*="color:rgb(10, 40, 240)"],
+.omniai-classic-theme-active span[style*="color:#0a28f0"], .omniai-classic-theme-active span[style*="color: #0a28f0"], .omniai-classic-theme-active span[style*="color: rgb(10, 40, 240)"], .omniai-classic-theme-active span[style*="color:rgb(10, 40, 240)"],
+.omniai-classic-theme-active button[style*="color:#0a28f0"], .omniai-classic-theme-active button[style*="color: #0a28f0"], .omniai-classic-theme-active button[style*="color: rgb(10, 40, 240)"], .omniai-classic-theme-active button[style*="color:rgb(10, 40, 240)"],
+.omniai-classic-theme-active a[style*="color:#0a28f0"], .omniai-classic-theme-active a[style*="color: #0a28f0"], .omniai-classic-theme-active a[style*="color: rgb(10, 40, 240)"], .omniai-classic-theme-active a[style*="color:rgb(10, 40, 240)"],
+.omniai-classic-theme-active p[style*="color:#0a28f0"], .omniai-classic-theme-active p[style*="color: #0a28f0"], .omniai-classic-theme-active p[style*="color: rgb(10, 40, 240)"], .omniai-classic-theme-active p[style*="color:rgb(10, 40, 240)"] {
+  color: #5048c6 !important;
+}
+
+.omniai-classic-theme-active div[style*="background-color:#0a28f0"], .omniai-classic-theme-active div[style*="background-color: #0a28f0"], .omniai-classic-theme-active div[style*="background-color: rgb(10, 40, 240)"], .omniai-classic-theme-active div[style*="background-color:rgb(10, 40, 240)"],
+.omniai-classic-theme-active span[style*="background-color:#0a28f0"], .omniai-classic-theme-active span[style*="background-color: #0a28f0"], .omniai-classic-theme-active span[style*="background-color: rgb(10, 40, 240)"], .omniai-classic-theme-active span[style*="background-color:rgb(10, 40, 240)"],
+.omniai-classic-theme-active button[style*="background-color:#0a28f0"], .omniai-classic-theme-active button[style*="background-color: #0a28f0"], .omniai-classic-theme-active button[style*="background-color: rgb(10, 40, 240)"], .omniai-classic-theme-active button[style*="background-color:rgb(10, 40, 240)"],
+.omniai-classic-theme-active a[style*="background-color:#0a28f0"], .omniai-classic-theme-active a[style*="background-color: #0a28f0"], .omniai-classic-theme-active a[style*="background-color: rgb(10, 40, 240)"], .omniai-classic-theme-active a[style*="background-color:rgb(10, 40, 240)"] {
+  background-color: #5048c6 !important;
+}
+
+.omniai-classic-theme-active div[style*="background:#0a28f0"], .omniai-classic-theme-active div[style*="background: #0a28f0"], .omniai-classic-theme-active div[style*="background: rgb(10, 40, 240)"], .omniai-classic-theme-active div[style*="background:rgb(10, 40, 240)"],
+.omniai-classic-theme-active span[style*="background:#0a28f0"], .omniai-classic-theme-active span[style*="background: #0a28f0"], .omniai-classic-theme-active span[style*="background: rgb(10, 40, 240)"], .omniai-classic-theme-active span[style*="background:rgb(10, 40, 240)"],
+.omniai-classic-theme-active button[style*="background:#0a28f0"], .omniai-classic-theme-active button[style*="background: #0a28f0"], .omniai-classic-theme-active button[style*="background: rgb(10, 40, 240)"], .omniai-classic-theme-active button[style*="background:rgb(10, 40, 240)"],
+.omniai-classic-theme-active a[style*="background:#0a28f0"], .omniai-classic-theme-active a[style*="background: #0a28f0"], .omniai-classic-theme-active a[style*="background: rgb(10, 40, 240)"], .omniai-classic-theme-active a[style*="background:rgb(10, 40, 240)"] {
+  background: #5048c6 !important;
+}
+
+.omniai-classic-theme-active div[style*="border-color:#0a28f0"], .omniai-classic-theme-active div[style*="border-color: #0a28f0"], .omniai-classic-theme-active div[style*="border-color: rgb(10, 40, 240)"], .omniai-classic-theme-active div[style*="border-color:rgb(10, 40, 240)"],
+.omniai-classic-theme-active span[style*="border-color:#0a28f0"], .omniai-classic-theme-active span[style*="border-color: #0a28f0"], .omniai-classic-theme-active span[style*="border-color: rgb(10, 40, 240)"], .omniai-classic-theme-active span[style*="border-color:rgb(10, 40, 240)"],
+.omniai-classic-theme-active button[style*="border-color:#0a28f0"], .omniai-classic-theme-active button[style*="border-color: #0a28f0"], .omniai-classic-theme-active button[style*="border-color: rgb(10, 40, 240)"], .omniai-classic-theme-active button[style*="border-color:rgb(10, 40, 240)"],
+.omniai-classic-theme-active a[style*="border-color:#0a28f0"], .omniai-classic-theme-active a[style*="border-color: #0a28f0"], .omniai-classic-theme-active a[style*="border-color: rgb(10, 40, 240)"], .omniai-classic-theme-active a[style*="border-color:rgb(10, 40, 240)"] {
+  border-color: #5048c6 !important;
+}
+
+.omniai-classic-theme-active div[style*="color:#0025e6"], .omniai-classic-theme-active div[style*="color: #0025e6"], .omniai-classic-theme-active span[style*="color:#0025e6"], .omniai-classic-theme-active span[style*="color: #0025e6"] { color: #3e37ad !important; }
+.omniai-classic-theme-active div[style*="background-color:#0025e6"], .omniai-classic-theme-active div[style*="background-color: #0025e6"], .omniai-classic-theme-active button[style*="background-color:#0025e6"], .omniai-classic-theme-active button[style*="background-color: #0025e6"] { background-color: #3e37ad !important; }
+.omniai-classic-theme-active div[style*="color:#3d5cff"], .omniai-classic-theme-active div[style*="color: #3d5cff"], .omniai-classic-theme-active span[style*="color:#3d5cff"], .omniai-classic-theme-active span[style*="color: #3d5cff"] { color: #6a62db !important; }
+.omniai-classic-theme-active div[style*="background-color:#3d5cff"], .omniai-classic-theme-active div[style*="background-color: #3d5cff"], .omniai-classic-theme-active button[style*="background-color:#3d5cff"], .omniai-classic-theme-active button[style*="background-color: #3d5cff"] { background-color: #6a62db !important; }
+
+/* Deep blue overrides */
+.omniai-classic-theme-active div[style*="color:#0008bd"], .omniai-classic-theme-active div[style*="color: #0008bd"], .omniai-classic-theme-active div[style*="color: rgb(0, 8, 189)"], .omniai-classic-theme-active div[style*="color:rgb(0, 8, 189)"],
+.omniai-classic-theme-active span[style*="color:#0008bd"], .omniai-classic-theme-active span[style*="color: #0008bd"], .omniai-classic-theme-active span[style*="color: rgb(0, 8, 189)"], .omniai-classic-theme-active span[style*="color:rgb(0, 8, 189)"],
+.omniai-classic-theme-active button[style*="color:#0008bd"], .omniai-classic-theme-active button[style*="color: #0008bd"], .omniai-classic-theme-active button[style*="color: rgb(0, 8, 189)"], .omniai-classic-theme-active button[style*="color:rgb(0, 8, 189)"],
+.omniai-classic-theme-active a[style*="color:#0008bd"], .omniai-classic-theme-active a[style*="color: #0008bd"], .omniai-classic-theme-active a[style*="color: rgb(0, 8, 189)"], .omniai-classic-theme-active a[style*="color:rgb(0, 8, 189)"],
+.omniai-classic-theme-active div[style*="color:#0008c2"], .omniai-classic-theme-active div[style*="color: #0008c2"], .omniai-classic-theme-active div[style*="color: rgb(0, 8, 194)"], .omniai-classic-theme-active div[style*="color:rgb(0, 8, 194)"],
+.omniai-classic-theme-active span[style*="color:#0008c2"], .omniai-classic-theme-active span[style*="color: #0008c2"], .omniai-classic-theme-active span[style*="color: rgb(0, 8, 194)"], .omniai-classic-theme-active span[style*="color:rgb(0, 8, 194)"],
+.omniai-classic-theme-active button[style*="color:#0008c2"], .omniai-classic-theme-active button[style*="color: #0008c2"], .omniai-classic-theme-active button[style*="color: rgb(0, 8, 194)"], .omniai-classic-theme-active button[style*="color:rgb(0, 8, 194)"],
+.omniai-classic-theme-active a[style*="color:#0008c2"], .omniai-classic-theme-active a[style*="color: #0008c2"], .omniai-classic-theme-active a[style*="color: rgb(0, 8, 194)"], .omniai-classic-theme-active a[style*="color:rgb(0, 8, 194)"] {
+  color: #4c4790 !important;
+}
+
+.omniai-classic-theme-active div[style*="background-color:#0008bd"], .omniai-classic-theme-active div[style*="background-color: #0008bd"], .omniai-classic-theme-active div[style*="background-color: rgb(0, 8, 189)"], .omniai-classic-theme-active div[style*="background-color:rgb(0, 8, 189)"],
+.omniai-classic-theme-active span[style*="background-color:#0008bd"], .omniai-classic-theme-active span[style*="background-color: #0008bd"], .omniai-classic-theme-active span[style*="background-color: rgb(0, 8, 189)"], .omniai-classic-theme-active span[style*="background-color:rgb(0, 8, 189)"],
+.omniai-classic-theme-active button[style*="background-color:#0008bd"], .omniai-classic-theme-active button[style*="background-color: #0008bd"], .omniai-classic-theme-active button[style*="background-color: rgb(0, 8, 189)"], .omniai-classic-theme-active button[style*="background-color:rgb(0, 8, 189)"],
+.omniai-classic-theme-active a[style*="background-color:#0008bd"], .omniai-classic-theme-active a[style*="background-color: #0008bd"], .omniai-classic-theme-active a[style*="background-color: rgb(0, 8, 189)"], .omniai-classic-theme-active a[style*="background-color:rgb(0, 8, 189)"],
+.omniai-classic-theme-active div[style*="background-color:#0008c2"], .omniai-classic-theme-active div[style*="background-color: #0008c2"], .omniai-classic-theme-active div[style*="background-color: rgb(0, 8, 194)"], .omniai-classic-theme-active div[style*="background-color:rgb(0, 8, 194)"],
+.omniai-classic-theme-active span[style*="background-color:#0008c2"], .omniai-classic-theme-active span[style*="background-color: #0008c2"], .omniai-classic-theme-active span[style*="background-color: rgb(0, 8, 194)"], .omniai-classic-theme-active span[style*="background-color:rgb(0, 8, 194)"],
+.omniai-classic-theme-active button[style*="background-color:#0008c2"], .omniai-classic-theme-active button[style*="background-color: #0008c2"], .omniai-classic-theme-active button[style*="background-color: rgb(0, 8, 194)"], .omniai-classic-theme-active button[style*="background-color:rgb(0, 8, 194)"],
+.omniai-classic-theme-active a[style*="background-color:#0008c2"], .omniai-classic-theme-active a[style*="background-color: #0008c2"], .omniai-classic-theme-active a[style*="background-color: rgb(0, 8, 194)"], .omniai-classic-theme-active a[style*="background-color:rgb(0, 8, 194)"] {
+  background-color: #4c4790 !important;
+}
+
+.omniai-classic-theme-active div[style*="background:#0008bd"], .omniai-classic-theme-active div[style*="background: #0008bd"], .omniai-classic-theme-active div[style*="background: rgb(0, 8, 189)"], .omniai-classic-theme-active div[style*="background:rgb(0, 8, 189)"],
+.omniai-classic-theme-active span[style*="background:#0008bd"], .omniai-classic-theme-active span[style*="background: #0008bd"], .omniai-classic-theme-active span[style*="background: rgb(0, 8, 189)"], .omniai-classic-theme-active span[style*="background:rgb(0, 8, 189)"],
+.omniai-classic-theme-active div[style*="background:#0008c2"], .omniai-classic-theme-active div[style*="background: #0008c2"], .omniai-classic-theme-active div[style*="background: rgb(0, 8, 194)"], .omniai-classic-theme-active div[style*="background:rgb(0, 8, 194)"],
+.omniai-classic-theme-active span[style*="background:#0008c2"], .omniai-classic-theme-active span[style*="background: #0008c2"], .omniai-classic-theme-active span[style*="background: rgb(0, 8, 194)"], .omniai-classic-theme-active span[style*="background:rgb(0, 8, 194)"] {
+  background: #4c4790 !important;
+}
+
+.omniai-classic-theme-active div[style*="border-color:#0008bd"], .omniai-classic-theme-active div[style*="border-color: #0008bd"], .omniai-classic-theme-active div[style*="border-color: rgb(0, 8, 189)"], .omniai-classic-theme-active div[style*="border-color:rgb(0, 8, 189)"],
+.omniai-classic-theme-active span[style*="border-color:#0008bd"], .omniai-classic-theme-active span[style*="border-color: #0008bd"], .omniai-classic-theme-active span[style*="border-color: rgb(0, 8, 189)"], .omniai-classic-theme-active span[style*="border-color:rgb(0, 8, 189)"],
+.omniai-classic-theme-active div[style*="border-color:#0008c2"], .omniai-classic-theme-active div[style*="border-color: #0008c2"], .omniai-classic-theme-active div[style*="border-color: rgb(0, 8, 194)"], .omniai-classic-theme-active div[style*="border-color:rgb(0, 8, 194)"],
+.omniai-classic-theme-active span[style*="border-color:#0008c2"], .omniai-classic-theme-active span[style*="border-color: #0008c2"], .omniai-classic-theme-active span[style*="border-color: rgb(0, 8, 194)"], .omniai-classic-theme-active span[style*="border-color:rgb(0, 8, 194)"] {
+  border-color: #4c4790 !important;
+}
+
+/* SVG fills and strokes */
+.omniai-classic-theme-active svg[fill="#0a28f0"], .omniai-classic-theme-active svg [fill="#0a28f0"],
+.omniai-classic-theme-active path[fill="#0a28f0"], .omniai-classic-theme-active path [fill="#0a28f0"],
+.omniai-classic-theme-active circle[fill="#0a28f0"], .omniai-classic-theme-active rect[fill="#0a28f0"] {
+  fill: #5048c6 !important;
+}
+
+.omniai-classic-theme-active svg[stroke="#0a28f0"], .omniai-classic-theme-active svg [stroke="#0a28f0"],
+.omniai-classic-theme-active path[stroke="#0a28f0"], .omniai-classic-theme-active path [stroke="#0a28f0"],
+.omniai-classic-theme-active circle[stroke="#0a28f0"], .omniai-classic-theme-active rect[stroke="#0a28f0"] {
+  stroke: #5048c6 !important;
+}
+
+.omniai-classic-theme-active svg[fill="#0025e6"], .omniai-classic-theme-active path[fill="#0025e6"] { fill: #3e37ad !important; }
+.omniai-classic-theme-active svg[stroke="#0025e6"], .omniai-classic-theme-active path[stroke="#0025e6"] { stroke: #3e37ad !important; }
+.omniai-classic-theme-active svg[fill="#3d5cff"], .omniai-classic-theme-active path[fill="#3d5cff"] { fill: #6a62db !important; }
+.omniai-classic-theme-active svg[stroke="#3d5cff"], .omniai-classic-theme-active path[stroke="#3d5cff"] { stroke: #6a62db !important; }
+
+.omniai-classic-theme-active svg[fill="#0008bd"], .omniai-classic-theme-active svg [fill="#0008bd"], .omniai-classic-theme-active path[fill="#0008bd"], .omniai-classic-theme-active path [fill="#0008bd"], .omniai-classic-theme-active circle[fill="#0008bd"],
+.omniai-classic-theme-active svg[fill="#0008c2"], .omniai-classic-theme-active svg [fill="#0008c2"], .omniai-classic-theme-active path[fill="#0008c2"], .omniai-classic-theme-active path [fill="#0008c2"], .omniai-classic-theme-active circle[fill="#0008c2"] { fill: #4c4790 !important; }
+.omniai-classic-theme-active svg[stroke="#0008bd"], .omniai-classic-theme-active svg [stroke="#0008bd"], .omniai-classic-theme-active path[stroke="#0008bd"], .omniai-classic-theme-active path [stroke="#0008bd"], .omniai-classic-theme-active circle[stroke="#0008bd"],
+.omniai-classic-theme-active svg[stroke="#0008c2"], .omniai-classic-theme-active svg [stroke="#0008c2"], .omniai-classic-theme-active path[stroke="#0008c2"], .omniai-classic-theme-active path [stroke="#0008c2"], .omniai-classic-theme-active circle[stroke="#0008c2"] { stroke: #4c4790 !important; }
+
+/* Selection */
+.omniai-classic-theme-active ::selection {
+  background-color: rgba(80, 72, 198, 0.2) !important;
+  color: inherit !important;
+}
+.omniai-classic-theme-active ::-moz-selection {
+  background-color: rgba(80, 72, 198, 0.2) !important;
+  color: inherit !important;
+}
+
+/* Splash screens */
+.omniai-classic-theme-active #splash-screen {
+  background-color: #fff !important;
+}
+.omniai-classic-theme-active html.dark #splash-screen {
+  background-color: #171717 !important;
+}
+
+/* Tailwind Overrides */
+.omniai-classic-theme-active .bg-blue-50, .omniai-classic-theme-active .bg-blue-50\/50, .omniai-classic-theme-active .bg-blue-50\/10 { background-color: #eef2ff !important; }
+.omniai-classic-theme-active .bg-blue-100 { background-color: #e0e7ff !important; }
+.omniai-classic-theme-active .bg-blue-200 { background-color: #c7d2fe !important; }
+.omniai-classic-theme-active .bg-blue-300 { background-color: #a5b4fc !important; }
+.omniai-classic-theme-active .bg-blue-400 { background-color: #818cf8 !important; }
+.omniai-classic-theme-active .bg-blue-500 { background-color: #6366f1 !important; }
+.omniai-classic-theme-active .bg-blue-600 { background-color: #5048c6 !important; }
+.omniai-classic-theme-active .bg-blue-700 { background-color: #4338ca !important; }
+.omniai-classic-theme-active .bg-blue-800 { background-color: #3730a3 !important; }
+.omniai-classic-theme-active .bg-blue-900 { background-color: #312e81 !important; }
+
+.omniai-classic-theme-active .text-blue-50 { color: #eef2ff !important; }
+.omniai-classic-theme-active .text-blue-100 { color: #e0e7ff !important; }
+.omniai-classic-theme-active .text-blue-200 { color: #c7d2fe !important; }
+.omniai-classic-theme-active .text-blue-300 { color: #a5b4fc !important; }
+.omniai-classic-theme-active .text-blue-400 { color: #818cf8 !important; }
+.omniai-classic-theme-active .text-blue-500 { color: #6366f1 !important; }
+.omniai-classic-theme-active .text-blue-600 { color: #5048c6 !important; }
+.omniai-classic-theme-active .text-blue-700 { color: #4338ca !important; }
+.omniai-classic-theme-active .text-blue-800 { color: #3730a3 !important; }
+.omniai-classic-theme-active .text-blue-900 { color: #312e81 !important; }
+
+.omniai-classic-theme-active .border-blue-50 { border-color: #eef2ff !important; }
+.omniai-classic-theme-active .border-blue-100 { border-color: #e0e7ff !important; }
+.omniai-classic-theme-active .border-blue-200 { border-color: #c7d2fe !important; }
+.omniai-classic-theme-active .border-blue-300 { border-color: #a5b4fc !important; }
+.omniai-classic-theme-active .border-blue-400 { border-color: #818cf8 !important; }
+.omniai-classic-theme-active .border-blue-500 { border-color: #6366f1 !important; }
+.omniai-classic-theme-active .border-blue-600 { border-color: #5048c6 !important; }
+.omniai-classic-theme-active .border-blue-700 { border-color: #4338ca !important; }
+.omniai-classic-theme-active .border-blue-800 { border-color: #3730a3 !important; }
+.omniai-classic-theme-active .border-blue-900 { border-color: #312e81 !important; }
+
+.omniai-classic-theme-active .hover\:bg-blue-50:hover { background-color: #eef2ff !important; }
+.omniai-classic-theme-active .hover\:bg-blue-100:hover { background-color: #e0e7ff !important; }
+.omniai-classic-theme-active .hover\:bg-blue-600:hover { background-color: #5048c6 !important; }
+.omniai-classic-theme-active .hover\:bg-blue-700:hover { background-color: #4338ca !important; }
+.omniai-classic-theme-active .hover\:text-blue-600:hover { color: #5048c6 !important; }
+.omniai-classic-theme-active .hover\:text-blue-700:hover { color: #4338ca !important; }
+.omniai-classic-theme-active .focus\:ring-blue-500:focus { --tw-ring-color: rgba(80, 72, 198, 0.5) !important; }
+.omniai-classic-theme-active .focus\:border-blue-500:focus { border-color: #6366f1 !important; }
+
+/* Code blocks background (#1a1d36 -> #2a285c) and similar deep dark blues */
+.omniai-classic-theme-active .bg-\[\#1a1d36\],
+.omniai-classic-theme-active .bg-\[\#1a1d36\]\/10,
+.omniai-classic-theme-active .bg-\[\#1a1d36\]\/20,
+.omniai-classic-theme-active .bg-\[\#1a1d36\]\/30,
+.omniai-classic-theme-active .bg-\[\#1a1d36\]\/50 {
+  background-color: #2a285c !important;
+}
+
+/* Code block text/borders (#2356ff -> #7275ee) and similar bright blues */
+.omniai-classic-theme-active .text-\[\#2356ff\],
+.omniai-classic-theme-active .text-\[\#2356ff\]\/80,
+.omniai-classic-theme-active .text-\[\#2356ff\]\/90 {
+  color: #7275ee !important;
+}
+
+.omniai-classic-theme-active .border-\[\#2356ff\],
+.omniai-classic-theme-active .border-\[\#2356ff\]\/20,
+.omniai-classic-theme-active .border-\[\#2356ff\]\/30,
+.omniai-classic-theme-active .border-\[\#2356ff\]\/50 {
+  border-color: #7275ee !important;
+}
+
+/* Inline style color attributes matching #2356ff */
+.omniai-classic-theme-active [style*="color:#2356ff"],
+.omniai-classic-theme-active [style*="color: #2356ff"],
+.omniai-classic-theme-active [style*="color:rgb(35, 86, 255)"],
+.omniai-classic-theme-active [style*="color:rgb(35,86,255)"],
+.omniai-classic-theme-active [style*="color: rgb(35, 86, 255)"] {
+  color: #7275ee !important;
+}
+
+/* Inline style background attributes matching #1a1d36 */
+.omniai-classic-theme-active [style*="background-color:#1a1d36"],
+.omniai-classic-theme-active [style*="background-color: #1a1d36"],
+.omniai-classic-theme-active [style*="background-color:rgb(26, 29, 54)"],
+.omniai-classic-theme-active [style*="background-color:rgb(26,29,54)"],
+.omniai-classic-theme-active [style*="background-color: rgb(26, 29, 54)"],
+.omniai-classic-theme-active [style*="background:#1a1d36"],
+.omniai-classic-theme-active [style*="background: #1a1d36"],
+.omniai-classic-theme-active [style*="background:rgb(26, 29, 54)"],
+.omniai-classic-theme-active [style*="background: rgb(26, 29, 54)"] {
+  background-color: #2a285c !important;
+}
+
+/* Inline style border attributes matching #2356ff */
+.omniai-classic-theme-active [style*="border-color:#2356ff"],
+.omniai-classic-theme-active [style*="border-color: #2356ff"],
+.omniai-classic-theme-active [style*="border-color:rgb(35, 86, 255)"],
+.omniai-classic-theme-active [style*="border-color: rgb(35, 86, 255)"] {
+  border-color: #7275ee !important;
+}
+
+/* Tailwind Dark Mode arbitrary class overrides for code background */
+.omniai-classic-theme-active .dark\:bg-\[\#1a1d36\],
+.omniai-classic-theme-active .dark\:bg-\[\#1a1d36\]\/10,
+.omniai-classic-theme-active .dark\:bg-\[\#1a1d36\]\/20,
+.omniai-classic-theme-active .dark\:bg-\[\#1a1d36\]\/30,
+.omniai-classic-theme-active .dark\:bg-\[\#1a1d36\]\/50 {
+  background-color: #2a285c !important;
+}
+
+/* Tailwind Dark Mode arbitrary class overrides for code text and borders */
+.omniai-classic-theme-active .dark\:text-\[\#2356ff\],
+.omniai-classic-theme-active .dark\:text-\[\#2356ff\]\/80,
+.omniai-classic-theme-active .dark\:text-\[\#2356ff\]\/90 {
+  color: #7275ee !important;
+}
+
+.omniai-classic-theme-active .dark\:border-\[\#2356ff\],
+.omniai-classic-theme-active .dark\:border-\[\#2356ff\]\/20,
+.omniai-classic-theme-active .dark\:border-\[\#2356ff\]\/30,
+.omniai-classic-theme-active .dark\:border-\[\#2356ff\]\/50 {
+  border-color: #7275ee !important;
+}
+
+/* Catch-all fallback selector for any inline code blocks in dark mode Qwen */
+.omniai-classic-theme-active :not(pre) > code,
+.omniai-classic-theme-active code:not(pre code) {
+  background-color: #2a285c !important;
+  color: #7275ee !important;
+  border: 1px solid rgba(114, 117, 238, 0.25) !important;
+}
+
+/* Tailwind Dark Mode standard text color overrides (to recolor SVG and inherited text loaders) */
+.omniai-classic-theme-active .dark\:text-blue-50 { color: #eef2ff !important; }
+.omniai-classic-theme-active .dark\:text-blue-100 { color: #e0e7ff !important; }
+.omniai-classic-theme-active .dark\:text-blue-200 { color: #c7d2fe !important; }
+.omniai-classic-theme-active .dark\:text-blue-300 { color: #a5b4fc !important; }
+.omniai-classic-theme-active .dark\:text-blue-400 { color: #818cf8 !important; }
+.omniai-classic-theme-active .dark\:text-blue-500 { color: #6366f1 !important; }
+.omniai-classic-theme-active .dark\:text-blue-600 { color: #5048c6 !important; }
+.omniai-classic-theme-active .dark\:text-blue-700 { color: #4338ca !important; }
+.omniai-classic-theme-active .dark\:text-blue-800 { color: #3730a3 !important; }
+.omniai-classic-theme-active .dark\:text-blue-900 { color: #312e81 !important; }
+
+/* Tailwind Dark Mode standard border color overrides */
+.omniai-classic-theme-active .dark\:border-blue-50 { border-color: #eef2ff !important; }
+.omniai-classic-theme-active .dark\:border-blue-100 { border-color: #e0e7ff !important; }
+.omniai-classic-theme-active .dark\:border-blue-200 { border-color: #c7d2fe !important; }
+.omniai-classic-theme-active .dark\:border-blue-300 { border-color: #a5b4fc !important; }
+.omniai-classic-theme-active .dark\:border-blue-400 { border-color: #818cf8 !important; }
+.omniai-classic-theme-active .dark\:border-blue-500 { border-color: #6366f1 !important; }
+.omniai-classic-theme-active .dark\:border-blue-600 { border-color: #5048c6 !important; }
+.omniai-classic-theme-active .dark\:border-blue-700 { border-color: #4338ca !important; }
+.omniai-classic-theme-active .dark\:border-blue-800 { border-color: #3730a3 !important; }
+.omniai-classic-theme-active .dark\:border-blue-900 { border-color: #312e81 !important; }
+
+/* Tailwind directional border overrides for loading spinners (Light & Dark) */
+.omniai-classic-theme-active .border-t-blue-600, .omniai-classic-theme-active .dark\:border-t-blue-600 { border-top-color: #5048c6 !important; }
+.omniai-classic-theme-active .border-r-blue-600, .omniai-classic-theme-active .dark\:border-r-blue-600 { border-right-color: #5048c6 !important; }
+.omniai-classic-theme-active .border-b-blue-600, .omniai-classic-theme-active .dark\:border-b-blue-600 { border-bottom-color: #5048c6 !important; }
+.omniai-classic-theme-active .border-l-blue-600, .omniai-classic-theme-active .dark\:border-l-blue-600 { border-left-color: #5048c6 !important; }
+
+.omniai-classic-theme-active .border-t-blue-500, .omniai-classic-theme-active .dark\:border-t-blue-500 { border-top-color: #6366f1 !important; }
+.omniai-classic-theme-active .border-r-blue-500, .omniai-classic-theme-active .dark\:border-r-blue-500 { border-right-color: #6366f1 !important; }
+.omniai-classic-theme-active .border-b-blue-500, .omniai-classic-theme-active .dark\:border-b-blue-500 { border-bottom-color: #6366f1 !important; }
+.omniai-classic-theme-active .border-l-blue-500, .omniai-classic-theme-active .dark\:border-l-blue-500 { border-left-color: #6366f1 !important; }
+
+/* Arbitrary color border overrides for directional borders */
+.omniai-classic-theme-active .border-t-\[\#0a28f0\], .omniai-classic-theme-active .dark\:border-t-\[\#0a28f0\] { border-top-color: #5048c6 !important; }
+.omniai-classic-theme-active .border-r-\[\#0a28f0\], .omniai-classic-theme-active .dark\:border-r-\[\#0a28f0\] { border-right-color: #5048c6 !important; }
+.omniai-classic-theme-active .border-b-\[\#0a28f0\], .omniai-classic-theme-active .dark\:border-b-\[\#0a28f0\] { border-bottom-color: #5048c6 !important; }
+.omniai-classic-theme-active .border-l-\[\#0a28f0\], .omniai-classic-theme-active .dark\:border-l-\[\#0a28f0\] { border-left-color: #5048c6 !important; }
+
+.omniai-classic-theme-active .border-t-\[\#2356ff\], .omniai-classic-theme-active .dark\:border-t-\[\#2356ff\] { border-top-color: #7275ee !important; }
+.omniai-classic-theme-active .border-r-\[\#2356ff\], .omniai-classic-theme-active .dark\:border-r-\[\#2356ff\] { border-right-color: #7275ee !important; }
+.omniai-classic-theme-active .border-b-\[\#2356ff\], .omniai-classic-theme-active .dark\:border-b-\[\#2356ff\] { border-bottom-color: #7275ee !important; }
+.omniai-classic-theme-active .border-l-\[\#2356ff\], .omniai-classic-theme-active .dark\:border-l-\[\#2356ff\] { border-left-color: #7275ee !important; }
+
+/* Custom Loader SVG & Class overrides for initial Qwen loading screen */
+.omniai-classic-theme-active [class*="spin"] svg,
+.omniai-classic-theme-active [class*="loading"] svg,
+.omniai-classic-theme-active [class*="loader"] svg,
+.omniai-classic-theme-active [class*="spin"] path,
+.omniai-classic-theme-active [class*="loading"] path,
+.omniai-classic-theme-active [class*="loader"] path,
+.omniai-classic-theme-active [class*="spin"] circle,
+.omniai-classic-theme-active [class*="loading"] circle,
+.omniai-classic-theme-active [class*="loader"] circle {
+  stroke: #5048c6 !important;
+  fill: #5048c6 !important;
+}
+
+.omniai-classic-theme-active [class*="spin"] {
+  border-top-color: #5048c6 !important;
+  color: #5048c6 !important;
+}
+
+/* Override send/stop button borders, outlines, and box-shadows to match the primary brand color or be transparent */
+.omniai-classic-theme-active button.send-button,
+.omniai-classic-theme-active button.stop-button,
+.omniai-classic-theme-active .chat-prompt-send-button button,
+.omniai-classic-theme-active [class*="send-button"] button,
+.omniai-classic-theme-active [class*="send-button"],
+.omniai-classic-theme-active [class*="stop-button"],
+.omniai-classic-theme-active .chat-prompt-send-button .stop-button,
+.omniai-classic-theme-active .message-input-container button,
+.omniai-classic-theme-active [class*="input-container"] button,
+.omniai-classic-theme-active [class*="input-container"] [role="button"],
+.omniai-classic-theme-active [class*="input-container"] [style*="cursor: pointer"],
+.omniai-classic-theme-active .message-input-right-button-send button {
+  border-color: var(--qwen-brand-color) !important;
+  outline-color: var(--qwen-brand-color) !important;
+  box-shadow: none !important;
+}
+
+/* Qwen Scroll-Down Button & Container Styling (Zero-Height Floating Overlay) */
+.chat-message-input-fixed-container#message-input-container,
+.chat-message-input-fixed-container {
+  position: absolute !important;
+  bottom: 100% !important;
+  left: 0 !important;
+  right: 0 !important;
+  width: 100% !important;
+  height: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  display: flex !important;
+  justify-content: center !important;
+  align-items: flex-end !important;
+  pointer-events: none !important;
+  z-index: 100 !important;
+  overflow: visible !important;
+}
+
+button.scroll-down-button,
+.chat-message-input-fixed-container .scroll-down-button {
+  pointer-events: none;
+  position: fixed !important;
+  bottom: 42px !important;
+  right: 28px !important;
+  left: auto !important;
+  top: auto !important;
+  transform: none !important;
+  width: 30px !important;
+  height: 30px !important;
+  min-width: 30px !important;
+  min-height: 30px !important;
+  border-radius: 50% !important;
+  background: rgba(45, 45, 55, 0.88) !important;
+  backdrop-filter: blur(8px) !important;
+  -webkit-backdrop-filter: blur(8px) !important;
+  border: none !important;
+  border-color: transparent !important;
+  outline: none !important;
+  outline-color: transparent !important;
+  color: #ffffff !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  cursor: pointer !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  opacity: 0;
+  z-index: 999999 !important;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.4) !important;
+  transition: transform 0.15s ease, opacity 0.25s ease, background-color 0.15s ease !important;
+}
+
+button.scroll-down-button.omniai-visible,
+.chat-message-input-fixed-container .scroll-down-button.omniai-visible {
+  opacity: 0.7 !important;
+  pointer-events: auto !important;
+}
+
+button.scroll-down-button.omniai-visible:hover,
+.chat-message-input-fixed-container .scroll-down-button.omniai-visible:hover {
+  transform: scale(1.1) !important;
+  background: rgba(65, 65, 80, 0.95) !important;
+  opacity: 1 !important;
+  border: none !important;
+  outline: none !important;
+}
+
+button.scroll-down-button:active,
+.chat-message-input-fixed-container .scroll-down-button:active {
+  transform: scale(0.95) !important;
+}
+
+.chat-message-input-fixed-container .scroll-down-button-icon {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  font-size: 14px !important;
+}
+
+/* Override classic theme border overrides on scroll-down button */
+.omniai-classic-theme-active button.scroll-down-button,
+.omniai-classic-theme-active .chat-message-input-fixed-container button.scroll-down-button,
+.omniai-classic-theme-active #message-input-container button.scroll-down-button {
+  border: none !important;
+  border-color: transparent !important;
+  outline: none !important;
+  outline-color: transparent !important;
+}
+
+/* Qwen project sticky header: opaque bg so chat rows don't bleed through while scrolling */
+.pcht,
+.omniai-classic-theme-active .pcht {
+  background-color: #222222 !important;
+}
+

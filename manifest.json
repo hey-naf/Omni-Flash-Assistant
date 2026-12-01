@@ -1,0 +1,187 @@
+{
+  "manifest_version": 3,
+  "name": "Omni-Flash Assistant",
+  "version": "4.27.0",
+  "description": "Universal AI companion and automator for chat interfaces. Includes redirect, auto-click, and VPN tools for Google Flow.",
+  "icons": {
+    "16": "icons/omniai_icon_16.png",
+    "32": "icons/omniai_icon_32.png",
+    "48": "icons/omniai_icon_48.png",
+    "128": "icons/omniai_icon_128.png"
+  },
+  "action": {
+    "default_title": "Open OmniAI Assistant",
+    "default_icon": {
+      "16": "icons/omniai_icon_16.png",
+      "32": "icons/omniai_icon_32.png",
+      "48": "icons/omniai_icon_48.png",
+      "128": "icons/omniai_icon_128.png"
+    }
+  },
+  "permissions": [
+    "sidePanel",
+    "storage",
+    "declarativeNetRequest",
+    "management",
+    "tabs",
+    "alarms",
+    "clipboardWrite",
+    "clipboardRead"
+  ],
+  "host_permissions": [
+    "*://*/*",
+    "*://chat.qwen.ai/*",
+    "*://chat.deepseek.com/*",
+    "*://*.deepseek.com/*",
+    "*://claude.ai/*",
+    "*://chatgpt.com/*",
+    "*://gemini.google.com/*",
+    "https://labs.google/*",
+    "https://flow.google.com/*",
+    "https://accounts.google.com/*",
+    "*://www.messenger.com/*",
+    "*://*.messenger.com/*",
+    "*://fb.com/*",
+    "*://*.fb.com/*",
+    "*://www.facebook.com/*",
+    "*://*.facebook.com/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "*://chat.qwen.ai/*",
+        "*://chat.deepseek.com/*",
+        "*://*.deepseek.com/*",
+        "*://claude.ai/*",
+        "*://chatgpt.com/*",
+        "*://gemini.google.com/*"
+      ],
+      "js": [
+        "interceptor.js"
+      ],
+      "run_at": "document_start",
+      "world": "MAIN"
+    },
+    {
+      "matches": [
+        "*://chat.qwen.ai/*",
+        "*://chat.deepseek.com/*",
+        "*://*.deepseek.com/*",
+        "*://claude.ai/*",
+        "*://chatgpt.com/*",
+        "*://gemini.google.com/*"
+      ],
+      "css": [
+        "styles.css"
+      ],
+      "js": [
+        "content/00-bootstrap.js",
+        "content/01-dom-utils.js",
+        "content/02-draft-saver.js",
+        "content/03-lazy-copy.js",
+        "content/04-qwen-counter.js",
+        "content/05-qwen-theme.js",
+        "content/06-media-attach.js",
+        "content/07-qwen-errors.js",
+        "content/08-queue-runner.js",
+        "content/09-messaging.js",
+        "content/10-observers.js",
+        "content/11-enter-keys.js",
+        "content/12-init.js",
+        "content/13-qwen-title.js",
+        "content/14-chatgpt-models.js",
+        "content/15-token-analytics.js"
+      ],
+      "run_at": "document_start"
+    },
+    {
+      "matches": [
+        "https://labs.google/*",
+        "https://flow.google.com/*"
+      ],
+      "js": [
+        "flowmate-content.js"
+      ],
+      "run_at": "document_start"
+    },
+    {
+      "matches": [
+        "<all_urls>"
+      ],
+      "js": [
+        "seek-volume-content.js"
+      ],
+      "all_frames": true,
+      "run_at": "document_start"
+    },
+    {
+      "matches": [
+        "https://www.facebook.com/messages/*",
+        "https://www.messenger.com/*"
+      ],
+      "js": [
+        "flowmate-content.js"
+      ],
+      "run_at": "document_start"
+    },
+    {
+      "matches": [
+        "<all_urls>"
+      ],
+      "js": [
+        "scroll-zoom-content.js"
+      ],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": [
+        "<all_urls>"
+      ],
+      "js": [
+        "keyboard-shortcuts.js"
+      ],
+      "run_at": "document_start"
+    },
+    {
+      "matches": [
+        "*://*.fish.audio/*"
+      ],
+      "js": [
+        "fish-audio-content.js"
+      ],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": [
+        "*://pixabay.com/*",
+        "*://*.pixabay.com/*"
+      ],
+      "js": [
+        "pixabay-content.js"
+      ],
+      "run_at": "document_start"
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "icons/omniai_logo.svg",
+        "icons/Qwen_logo.svg",
+        "interceptor.js",
+        "timer-worker.js"
+      ],
+      "matches": [
+        "*://chat.qwen.ai/*",
+        "*://chat.deepseek.com/*",
+        "*://*.deepseek.com/*",
+        "*://claude.ai/*",
+        "*://chatgpt.com/*",
+        "*://gemini.google.com/*"
+      ]
+    }
+  ],
+  "minimum_chrome_version": "116"
+}

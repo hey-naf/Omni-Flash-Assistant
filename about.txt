@@ -1,0 +1,143 @@
+===============================================================================
+OMNI-FLASH ASSISTANT - ARCHITECTURE & FILE INDEX (v2.9.2)
+===============================================================================
+
+OVERVIEW:
+Omni-Flash Assistant is a Manifest V3 Chrome Extension providing universal AI 
+automation, prompt queueing, tab zoom controls, token tracking, character counters, 
+and site automation across Qwen, DeepSeek, Claude, ChatGPT, Gemini, Google Flow, 
+YouTube, Fish.audio, and Facebook Messenger. Includes Header Clean All (dustbin icon), 
+Instant VPN Header Power Toggle (shield icon), and Extension Rules master switch auto-enable.
+
+-------------------------------------------------------------------------------
+FILE & DIRECTORY STRUCTURE
+-------------------------------------------------------------------------------
+
+1. manifest.json
+   - Extension Manifest V3 configuration.
+   - Permissions: sidePanel, storage, declarativeNetRequest, management, tabs, alarms.
+   - Host Permissions: *://*/*, chat.qwen.ai, chat.deepseek.com, claude.ai, 
+     chatgpt.com, gemini.google.com, flow.google.com, labs.google, accounts.google.com, 
+     messenger.com, facebook.com.
+   - Defines background service worker, side panel, content script match rules, 
+     and web accessible resources.
+
+2. background.js
+   - Service worker running in the background.
+   - DeclarativeNetRequest: Manages dynamic URL redirects (e.g. labs.google -> 
+     flow.google.com). Includes mutex locking (isSyncingRedirectRules) 
+     to prevent install race conditions during extension setup.
+   - Extension / VPN Control: Toggles state of target extensions using chrome.management 
+     based on active tab URLs. Automatically tracks deactivated extension IDs and schedules 
+     a 30s alarm timer (plus tab update/close listeners) to verify open tabs and re-enable 
+     VPN extensions as soon as disable-rule sites (e.g. accounts.google.com) are closed.
+   - Tab Zoom API: Handles "getZoom" and "setZoom" IPC messages using native 
+     chrome.tabs.getZoom / chrome.tabs.setZoom.
+   - SidePanel & Messaging: Opens side panel on action click and handles state sync.
+
+3. sidepanel.html & sidepanel.js
+   - Extension Side Panel UI and main control logic.
+   - Tab 1: Auto Queue
+     - Prompt queueing system, Start/Stop controls, status indicators.
+     - Pacing Delay: Quiet Wait (sec) & Send Gap (sec) - default: 1s / 1s.
+     - Auto-Send toggle for automatic prompt dispatch.
+   - Tab 2: Chat Settings
+     - Qwen Token Counter, Draft Saver, Scroll To Bottom button, Qwen Tab Title,
+       Qwen Theme & Custom Color conversion rules.
+   - Tab 3: More (Sub-navigation across 2 rows)
+      - Row 1: Auto Click, Chat, Extensions, Lazy Copy, Draft.
+      - Row 2: Redirect, Send Behavior, Scroll Zoom, YouTube, Fish Audio.
+   - Export Settings Modal: Allows exporting JSON backups of 10 distinct feature 
+     datasets (Redirects, AutoClick, Extensions, Queue Data, Saved Drafts, Chat 
+     Settings, Scroll Zoom, YouTube Shortcuts, Fish Audio, Auto-Send).
+
+4. content.js
+   - Primary content script loaded on AI chat interfaces (Qwen, DeepSeek, Claude, 
+     ChatGPT, Gemini).
+   - Auto-Queue Automation Loop: Executes prompt injection, button clicking, 
+     completion detection, and pacing delays (Quiet Wait & Send Gap).
+   - Draft Saver: Saves user input text into chrome.storage.local (draft_{chatId}) 
+     and restores text upon page reload or crash.
+   - Scroll-To-Bottom: Floating scroll button on Qwen UI.
+   - Lazy Copy: Functions for copying recent assistant responses.
+   - Ctrl+Enter Send: Intercepts Ctrl+Enter to trigger message dispatch.
+
+5. scroll-zoom-content.js
+   - Loaded on <all_urls>.
+   - Listens for Right-Click + Scroll Wheel gesture to adjust Chrome's native 
+     browser page zoom level (0.25x to 5.0x) via background messaging. Default speed: 0.15 (15%).
+
+6. fish-audio-content.js
+   - Loaded on *://*.fish.audio/*.
+   - Displays real-time character counter badge for selected text.
+
+7. seek-volume-content.js
+   - Loaded on all URLs (matching user configured supported websites including YouTube and ridomovies.su).
+   - Handles custom Seek / Volume hotkeys (W/S for volume up/down, Q/A for right arrow seek, E/D for left arrow seek).
+
+8. flowmate-content.js
+    - Loaded on flow.google.com/* (legacy labs.google/* redirect coverage) and Facebook Messenger.
+   - Executes auto-click rules and Google Flow creation scripts.
+
+9. styles.css
+    - Custom UI styling for injected elements (Scroll-To-Bottom button, 
+      Qwen Token Counter, custom color overrides).
+
+10. icons/ & interceptor.js
+    - Extension icons (16px, 32px, 48px, 128px PNGs + SVG logos).
+    - Page level interceptor script.
+
+11. CHANGELOG.md
+    - Detailed version history tracking features, fixes, and updates.
+
+-------------------------------------------------------------------------------
+STORAGE KEYS REFERENCE
+-------------------------------------------------------------------------------
+
+chrome.storage.sync (Preferences & Toggles):
+  - redirectEnabled (bool)
+  - autoClickEnabled (bool)
+  - extEnabled (bool)
+  - ytShortcutsEnabled (bool)
+  - scrollZoomEnabled (bool), scrollZoomSpeed (number, e.g. 0.15)
+  - fishAudioEnabled (bool)
+  - qwenCounterEnabled (bool)
+  - draftSaverEnabled (bool)
+  - qwenThemeEnabled (bool)
+  - scrollBottomEnabled (bool)
+  - qwenTabTitleEnabled (bool)
+  - claudeEnterDisable (bool)
+  - qwenCustomColors (array of {from, to})
+  - ctrlEnterSend (bool), enterLinegap (bool)
+  - quietTime (number, default 1), gapTime (number, default 1)
+
+chrome.storage.local (Dynamic State & Rules):
+  - redirectRules (array)
+  - autoClickRules (array)
+  - extRules (array)
+  - promptQueue_{chatId} (array)
+  - queueCursor_{chatId} (number)
+  - autoSend_{tabId} (bool)
+  - draft_{chatId} (string)
+  - logs (array of log strings)
+
+-------------------------------------------------------------------------------
+CHROME MESSAGING PROTOCOL (IPC)
+-------------------------------------------------------------------------------
+
+Background Action Messages (chrome.runtime.sendMessage):
+  - getZoom: Returns current tab native zoom factor.
+  - setZoom: Sets current tab native zoom factor ({ zoomFactor: number }).
+  - getTabId: Returns current sender tab ID.
+  - getState: Fetches local and sync state for sidepanel.
+  - syncRedirect: Triggers declarativeNetRequest rule synchronization.
+  - extUpdated: Re-evaluates extension toggle rules for active URL.
+
+Content Script Messages (chrome.tabs.sendMessage):
+  - start / stop: Starts or stops the Auto-Queue automation loop.
+  - updatePacing: Updates Quiet Wait and Send Gap pacing delays ({ quietTime, gapTime }).
+  - setCursor / updateQueue: Modifies queue position or items.
+  - lazyCopy: Triggers text extraction of assistant messages.
+  - updateYtToggle: Updates YouTube hotkey toggle status.
+
+===============================================================================
