@@ -1,6 +1,6 @@
 # Omni-Flash Assistant
 
-![version](https://img.shields.io/badge/version-4.27.0-2f6fed?style=flat-square)
+![version](https://img.shields.io/badge/version-4.27.2-2f6fed?style=flat-square)
 ![Chrome](https://img.shields.io/badge/Chrome-extension-4285F4?style=flat-square)
 ![repo](https://img.shields.io/badge/repo-public-2ea043?style=flat-square)
 
@@ -108,7 +108,7 @@ GitHub Releases contain the **stable** archival builds only. Asset filenames use
 Omni-Flash-Assistant_v<version>_STABLE.zip
 ```
 
-The source tree is currently version **4.27.0**, which is newer than the newest archived stable build (`v4.20.5`). There is no 4.27.0 release ZIP in the archive folder.
+The source tree is currently version **4.27.2**, which is newer than the newest archived stable build (`v4.20.5`). The matching release ZIP is in `G:\EXTENSIONS`.
 
 ---
 

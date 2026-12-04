@@ -1,6 +1,6 @@
 {
   "name": "omni-flash-assistant",
-  "version": "4.27.0",
+  "version": "4.27.2",
   "private": true,
   "scripts": {
     "test": "node tests/smoke.mjs && node tests/send-button.mjs && node tests/composer-pick.mjs && node tests/pixabay.mjs && node tests/keyboard-shortcuts.mjs && node tests/draft-listeners.mjs && node tests/autoclick-gate.mjs && node tests/draft-restore.mjs"

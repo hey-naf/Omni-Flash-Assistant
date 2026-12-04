@@ -160,6 +160,39 @@ section('migrateExtRules leaves extensionIds alone');
   check('already-clean input returned by reference (no needless write)', env.api.migrateExtRules(same) === same);
 }
 
+section('Retired VPN auto-off hosts are purged from stored rules');
+{
+  const env = makeEnv({ extRules: [] });
+  const retired = [
+    'https://app.notion.com/', 'https://claude.ai/', 'https://chat.qwen.ai/',
+    'https://gemini.google.com/', 'https://chat.deepseek.com/', 'https://chat.z.ai/',
+    'https://ridomovies.su/'
+  ];
+  const old = [{
+    id: 'r-old', action: 'disable', url: retired[0],
+    urls: [
+      { url: 'https://accounts.google.com/', enabled: true },
+      { url: 'https://studio.youtube.com/', enabled: true },
+      ...retired.map(url => ({ url, enabled: true })),
+      { url: 'https://elevenlabs.io/app', enabled: true }
+    ],
+    extensionIds: [PROTON, CYBER]
+  }];
+  const out = env.api.migrateExtRules(JSON.parse(JSON.stringify(old)));
+  const kept = out[0].urls.map(u => typeof u === 'string' ? u : u.url);
+  check('all seven retired VPN hosts are gone', retired.every(u => !kept.includes(u)), kept);
+  check('accounts, studio and elevenlabs rules survive',
+    ['https://accounts.google.com/', 'https://studio.youtube.com/', 'https://elevenlabs.io/app'].every(u => kept.includes(u)), kept);
+  check('rule.url is repointed to a surviving URL', !retired.includes(out[0].url) && kept.includes(out[0].url), out[0].url);
+  check('migration still preserves extension IDs', out[0].extensionIds.join(',') === [PROTON, CYBER].join(','), out[0].extensionIds);
+
+  const onlyRetired = [{ id: 'r-retired', action: 'disable', url: retired[0], urls: [retired[0]], extensionIds: [PROTON] }];
+  check('a rule containing only retired hosts is dropped entirely', env.api.migrateExtRules(onlyRetired).length === 0);
+
+  const deadLab = [{ id: 'r-lab', action: 'disable', url: 'https://labs.google/fx/tools/flow', urls: ['https://labs.google/fx/tools/flow'], extensionIds: [PROTON] }];
+  check('dead labs.google rules are still purged', env.api.migrateExtRules(deadLab).length === 0);
+}
+
 section('Urban VPN gating');
 {
   const listed = ruleWith([PROTON, URBAN]);
@@ -514,6 +547,8 @@ section('Proton is switched back on at launch');
   const watchedRes = await watched.api.ensureProtonOn();
   check('a restricted page in front keeps Proton off', watched.state[PROTON] === false, watched.state);
   check('and the check says why', watchedRes.watched === true, watchedRes);
+  check('an already-off Proton is claimed at launch, so leaving that page restores it',
+    watched.storage.deactivatedExtIds.includes(PROTON), watched.storage.deactivatedExtIds);
 
   const manual = makeEnv({
     extRules: ruleWith([PROTON]),

@@ -1,5 +1,22 @@
 # Omni-Flash Assistant - Changelog
 
+## [4.27.2]
+### Removed - Seven VPN Auto-Off Links
+- **Gone from Extension Rules:** `app.notion.com`, `claude.ai`, `chat.qwen.ai`, `gemini.google.com`, `chat.deepseek.com`, `chat.z.ai`, and `ridomovies.su`. They are no longer in `Settings.json`, `Settings - Copy.json`, or the profile-sync template, so a settings sync cannot bring them back.
+- **Stored rules are cleaned on startup/update:** `migrateExtRules()` now removes those hosts from every saved rule, repoints `rule.url` to a surviving link, and drops a rule that has no links left. Old `labs.google` rules are still purged. CyberGhost, Proton, and the selected extensions are untouched.
+- **Not removed elsewhere:** these domains remain supported as chat/media sites for drafts, lazy copy, seek/volume keys, and the side panel. Only the VPN auto-off rule links were removed, as asked. `accounts.google.com`, `studio.youtube.com`, and `elevenlabs.io/app` were left alone because they were not in your list.
+- `tests/smoke.mjs` is up to **81 checks**. The new section proves all seven hosts are purged, surviving links and extension IDs are preserved, a retired-only rule is dropped, and dead `labs.google` rules still go.
+- **After updating:** press **Reload** on `chrome://extensions` if Chrome keeps the old worker. The next startup migration will scrub the saved rules in each profile.
+
+## [4.27.1]
+### Fixed - Proton Could Still Be Off After A Chrome Launch
+- **What you saw:** Chrome opened with Proton VPN disabled even though it should default to ON. The live log from Profile 3 showed `chrome_update` followed by the old `Scanning all tabs for extension rules...` and `Skip jplg…: already OFF before the rule ran — leaving it alone` lines. The 4.27.0 source contains neither line, so the browser was running a stale service worker — an unpacked extension is not guaranteed to reload its worker just because the source files changed.
+- **Why it stayed off:** that old build never claimed a Proton it found already disabled. With no entry in `deactivatedExtIds`, the restore pass had nothing to switch back on when focus moved from YouTube Studio to Flow. `chrome://extensions` correctly reported `Extension disabled by Omni-Flash Assistant` because the disable reason was still ours.
+- **The remaining gap in 4.27.0:** at launch, if a restricted page was already in front, `ensureProtonOn()` left Proton off but did not claim it. If the rule pass did not run for that same tab, the VPN stayed orphaned. The launch check now claims an already-off Proton in that case too — no `setEnabled` call, only the ownership record the restore pass needs.
+- This is a bug fix inside the 4.27.0 default, not a new feature: Proton is still ON unless a restricted page is the focused tab, and both panel switches still outrank the default.
+- `tests/smoke.mjs` is up to **75 checks**. The new one asserts that the launch check leaves Proton off on a restricted page *and* claims it for later restore; removing the claim fails it.
+- **Action needed once:** if Chrome still shows the old build after updating, open `chrome://extensions` and press **Reload** on Omni-Flash Assistant. The version bump asks Chrome to refresh the unpacked extension, but a manual reload is the reliable way to evict a cached service worker.
+
 ## [4.27.0]
 ### Added - Proton VPN Is ON Unless A Restricted Page Is In Front
 - **The standing rule, in code.** Proton VPN is switched back on at every Chrome launch, in every profile. `ensureProtonOn()` runs from `runtime.onStartup` (and `onInstalled`, so an update that lands on a disabled Proton fixes it immediately), reads the extension's real state through `chrome.management`, and turns it on when it is off — no rule match, no ownership record needed. That also heals the orphaned installs 4.25.2 could not: a Proton switched off with an empty `deactivatedExtIds` is back on at the next launch.

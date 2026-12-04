@@ -137,35 +137,7 @@
           },
           {
             "enabled": true,
-            "url": "https://app.notion.com/"
-          },
-          {
-            "enabled": false,
-            "url": "https://claude.ai/"
-          },
-          {
-            "enabled": true,
-            "url": "https://chat.qwen.ai/"
-          },
-          {
-            "enabled": true,
-            "url": "https://gemini.google.com/"
-          },
-          {
-            "enabled": true,
             "url": "https://elevenlabs.io/app"
-          },
-          {
-            "enabled": true,
-            "url": "https://chat.deepseek.com/"
-          },
-          {
-            "enabled": true,
-            "url": "https://chat.z.ai/"
-          },
-          {
-            "enabled": true,
-            "url": "https://ridomovies.su/"
           }
         ]
       }
@@ -348,35 +320,7 @@
         },
         {
           "enabled": true,
-          "url": "https://app.notion.com/"
-        },
-        {
-          "enabled": false,
-          "url": "https://claude.ai/"
-        },
-        {
-          "enabled": true,
-          "url": "https://chat.qwen.ai/"
-        },
-        {
-          "enabled": true,
-          "url": "https://gemini.google.com/"
-        },
-        {
-          "enabled": true,
           "url": "https://elevenlabs.io/app"
-        },
-        {
-          "enabled": true,
-          "url": "https://chat.deepseek.com/"
-        },
-        {
-          "enabled": true,
-          "url": "https://chat.z.ai/"
-        },
-        {
-          "enabled": true,
-          "url": "https://ridomovies.su/"
         }
       ]
     }

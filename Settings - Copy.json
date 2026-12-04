@@ -111,11 +111,7 @@
       "url": "https://accounts.google.com/",
       "urls": [
         "https://accounts.google.com/",
-        "https://studio.youtube.com/",
-        "https://app.notion.com/",
-        "https://claude.ai/",
-        "https://chat.qwen.ai/",
-        "https://gemini.google.com/"
+        "https://studio.youtube.com/"
       ]
     }
   ],

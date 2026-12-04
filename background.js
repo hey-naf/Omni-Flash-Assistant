@@ -523,18 +523,48 @@ const URBAN_VPN_EXT_ID = 'eppiocemhmnlbhjplcgkofciiegomcon';
 // claim at all (Chrome update, a hand toggle, an older build that orphaned it).
 const PROTON_VPN_EXT_ID = 'jplgfhpmjnbigmhklmmbgecoobifkmpa';
 
-// Brings any stored extRules up to date: drops dead labs.google URLs. Urban VPN is
-// NOT added here — it is opt-in (see urbanVpnAutoDisable), so no stored rule gains an
-// extension the user did not ask for.
+// VPN auto-off rules Naf asked to retire. These hosts are still supported as chat
+// or media sites elsewhere in the extension; they simply may no longer appear in
+// any Extension Rule, including rules restored from an old Settings.json.
+const RETIRED_EXT_RULE_HOSTS = [
+  'app.notion.com',
+  'claude.ai',
+  'chat.qwen.ai',
+  'gemini.google.com',
+  'chat.deepseek.com',
+  'chat.z.ai',
+  'ridomovies.su'
+];
+
+function isRetiredExtRuleUrl(url) {
+  const raw = String(url || '').trim().toLowerCase();
+  if (!raw) return false;
+  if (raw.includes('labs.google')) return true;
+  const host = raw.replace(/^[a-z]+:\/\//, '').replace(/^\*\./, '').split('/')[0].split(':')[0];
+  return RETIRED_EXT_RULE_HOSTS.some(retired => host === retired || host.endsWith('.' + retired));
+}
+
+// Brings any stored extRules up to date: removes retired and dead labs.google
+// URLs from every rule, then drops rules left with no URL at all. Urban VPN is
+// NOT added here — it is opt-in (see urbanVpnAutoDisable), so no stored rule gains
+// an extension the user did not ask for.
 function migrateExtRules(rules) {
   if (!Array.isArray(rules)) return rules;
   let changed = false;
-  const cleaned = rules.filter(r => {
+  const cleaned = [];
+  for (const r of rules) {
     const urls = getRuleUrls(r, false);
-    const keep = !urls.some(u => u && u.includes('labs.google'));
-    if (!keep) changed = true;
-    return keep;
-  });
+    const kept = urls.filter(u => !isRetiredExtRuleUrl(u));
+    if (kept.length === urls.length) {
+      cleaned.push(r);
+      continue;
+    }
+    changed = true;
+    if (kept.length === 0) continue;
+    const next = { ...r, urls: kept };
+    next.url = typeof kept[0] === 'string' ? kept[0] : kept[0].url;
+    cleaned.push(next);
+  }
   return changed ? cleaned : rules;
 }
 
@@ -1747,7 +1777,18 @@ async function ensureProtonOnLocked() {
   const disableRules = (extRules || []).filter(r => r.action === 'disable');
   const { matched } = await focusMatchesDisableRule(disableRules);
   if (matched) {
-    await logMsg('Proton is off and a restricted page is in focus — leaving it off until you leave that page', 'activity');
+    // Keep the ownership record even though no setEnabled call is needed here.
+    // Without it a Proton that was already off at launch stays off forever when
+    // the focus moves to an ordinary page: the restore pass only releases IDs
+    // we have claimed. This matches the rule pass, which claims an already-off
+    // Proton for exactly the same reason.
+    const { deactivatedExtIds = [] } = await chrome.storage.local.get('deactivatedExtIds');
+    const owned = new Set(Array.isArray(deactivatedExtIds) ? deactivatedExtIds : []);
+    if (!owned.has(PROTON_VPN_EXT_ID)) {
+      owned.add(PROTON_VPN_EXT_ID);
+      await chrome.storage.local.set({ deactivatedExtIds: Array.from(owned) });
+    }
+    await logMsg('Proton is off and a restricted page is in focus — claimed it so leaving the page restores it', 'activity');
     return { watched: true };
   }
 
